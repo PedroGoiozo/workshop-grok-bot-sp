@@ -915,7 +915,7 @@ Quando parar e perguntar: se não houver pauta, pare e me pergunte.</pre>
         <article class="card timer" id="timer" aria-labelledby="timer-titulo">
           <h3 id="timer-titulo">Timer de apoio, 50 minutos</h3>
           <p>Opcional. Ele não começa sozinho. As faixas são 0–10, 10–22, 22–36 e 36–50. Na sala, quem termina o checkpoint ajuda quem está ao lado. No YouTube, a cada virada: 1 = concluído, 2 = travado.</p>
-          <p class="timer-clock" id="timer-clock" aria-hidden="true">00:00</p>
+          <p class="timer-clock" id="timer-clock" role="timer" aria-live="off"><span class="visually-hidden">Tempo decorrido </span><span id="timer-digits">00:00</span></p>
           <p id="timer-status">Timer de apoio parado. Ele não começa sozinho.</p>
           <div class="timer-actions">
             <button type="button" class="btn btn-primary" id="timer-start">Iniciar timer</button>

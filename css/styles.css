@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: var(--scroll-offset);
 }
 
 body {
@@ -1066,7 +1067,7 @@ html[data-matrix="true"] .matrix-strip {
 
 @media (max-width: 800px) {
   :root {
-    --scroll-offset: 200px;
+    --scroll-offset: 320px;
   }
 
   .hero-grid,

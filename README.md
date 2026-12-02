@@ -72,7 +72,7 @@ A grafia da comunidade neste repositório é **SpaceXSI**.
 
 ## Atalhos da página
 
-O botão **Terminal** abre um diálogo com comandos prontos (`help`, `capivara`, `matrix`, `spacexsi`, `agenda`, `trilhas`, `brief`, `coffee`, `clear`). Fora de campos de texto, `Ctrl+K` ou a tecla crase também abrem. Escape fecha.
+O botão **Terminal** abre um diálogo com comandos prontos (`help`, `capivara`, `matrix`, `spacexsi`, `agenda`, `trilhas`, `brief`, `coffee`, `clear`). Fora de campos de texto, `Ctrl+K` abre em qualquer teclado. A tecla crase também abre nos layouts em que ela chega direto como caractere. No ABNT2 o acento grave é tecla morta: use `Ctrl+K`. Escape fecha.
 
 Três cliques na capivara mostram uma dica. A sequência ↑ ↑ ↓ ↓ ← → ← → B A liga um modo secreto, e o crachá desliga. O comando `matrix` muda a cor de destaque. A chuva só aparece na faixa do terminal, e fica parada se as animações estiverem pausadas ou se o sistema pedir menos movimento.
 

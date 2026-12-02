@@ -80,6 +80,16 @@
   syncTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
   syncMotion(motionPaused());
 
+  function syncScrollOffset() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var gap = Math.ceil(header.getBoundingClientRect().height + 16);
+    root.style.setProperty("--scroll-offset", gap + "px");
+  }
+  syncScrollOffset();
+  window.addEventListener("resize", syncScrollOffset);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncScrollOffset);
+
   /* —— placeholders (js/config.js) —— */
   var cfg = window.WORKSHOP_CONFIG || {};
 
@@ -246,16 +256,38 @@
     }
   }
 
-  /* —— checklist —— */
-  var checks = {};
-  try {
-    checks = JSON.parse(localStorage.getItem("gbw-checks") || "{}") || {};
-  } catch (err) {
-    checks = {};
+  /* —— checklist: uma chave por item, para duas abas não se apagarem —— */
+  var CHECK_PREFIX = "gbw-check:";
+
+  function checkStorageKey(id) {
+    return CHECK_PREFIX + id;
   }
 
-  function saveChecks() {
-    try { localStorage.setItem("gbw-checks", JSON.stringify(checks)); } catch (err) { /* segue na sessão */ }
+  function migrateChecks() {
+    var raw = null;
+    try { raw = localStorage.getItem("gbw-checks"); } catch (err) { return; }
+    if (!raw) return;
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach(function (id) {
+          if (parsed[id]) localStorage.setItem(checkStorageKey(id), "1");
+        });
+      }
+      localStorage.removeItem("gbw-checks");
+    } catch (err) { /* JSON antigo ilegível permanece até a próxima gravação válida */ }
+  }
+
+  function isChecked(id) {
+    try { return localStorage.getItem(checkStorageKey(id)) === "1"; }
+    catch (err) { return false; }
+  }
+
+  function setChecked(id, on) {
+    try {
+      if (on) localStorage.setItem(checkStorageKey(id), "1");
+      else localStorage.removeItem(checkStorageKey(id));
+    } catch (err) { /* segue na sessão */ }
   }
 
   function progressFor(prefix) {
@@ -267,31 +299,46 @@
     });
   }
 
+  migrateChecks();
+
   var prefixes = {};
   document.querySelectorAll("input[data-save]").forEach(function (box) {
     var key = box.getAttribute("data-save");
-    if (checks[key]) box.checked = true;
+    if (isChecked(key)) box.checked = true;
     var prefix = key.split(":").slice(0, 2).join(":");
     prefixes[prefix] = true;
     box.addEventListener("change", function () {
-      checks[key] = box.checked;
-      if (!box.checked) delete checks[key];
-      saveChecks();
+      setChecked(key, box.checked);
       progressFor(prefix);
     });
   });
   Object.keys(prefixes).forEach(progressFor);
 
+  window.addEventListener("storage", function (event) {
+    if (!event.key || event.key.indexOf(CHECK_PREFIX) !== 0) return;
+    var id = event.key.slice(CHECK_PREFIX.length);
+    var box = document.querySelector("input[data-save='" + id + "']");
+    if (box) box.checked = event.newValue === "1";
+    progressFor(id.split(":").slice(0, 2).join(":"));
+  });
+
   document.querySelectorAll("[data-reset-track]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var track = btn.getAttribute("data-reset-track");
+      var prefix = CHECK_PREFIX + track + ":";
+      var stale = [];
+      try {
+        for (var i = 0; i < localStorage.length; i += 1) {
+          var stored = localStorage.key(i);
+          if (stored && stored.indexOf(prefix) === 0) stale.push(stored);
+        }
+        stale.forEach(function (stored) { localStorage.removeItem(stored); });
+      } catch (err) { /* segue na sessão */ }
       document.querySelectorAll("input[data-save^='" + track + ":']").forEach(function (box) {
         box.checked = false;
-        delete checks[box.getAttribute("data-save")];
       });
-      saveChecks();
-      Object.keys(prefixes).forEach(function (prefix) {
-        if (prefix.indexOf(track + ":") === 0) progressFor(prefix);
+      Object.keys(prefixes).forEach(function (item) {
+        if (item.indexOf(track + ":") === 0) progressFor(item);
       });
       announce("Checklist da trilha limpo neste navegador.");
     });
@@ -315,7 +362,7 @@
     { at: 36 * 60, cp: "4", msg: "Checkpoint 4, de 36 a 50 minutos. Rotina e teste final." }
   ];
   var LIMIT = 50 * 60;
-  var clock = $("timer-clock");
+  var clock = $("timer-digits");
   var timerStatus = $("timer-status");
   var startBtn = $("timer-start");
   var pauseBtn = $("timer-pause");
@@ -551,7 +598,7 @@
       printLine("brief      as 4 partes");
       printLine("coffee     o intervalo");
       printLine("clear      limpa a tela");
-      printLine("Atalho: botão Terminal, Ctrl+K ou a tecla crase, fora de campos. Escape fecha.");
+      printLine("Atalho: botão Terminal ou Ctrl+K, fora de campos. A crase também abre quando o teclado entrega esse caractere direto. No ABNT2, use Ctrl+K. Escape fecha.");
       return;
     }
     if (name === "capivara") {
@@ -694,7 +741,7 @@
       toggleTerminal();
       return;
     }
-    if (!event.ctrlKey && !event.metaKey && !event.altKey && (key === "`" || event.code === "Backquote") && !event.shiftKey) {
+    if (!event.ctrlKey && !event.metaKey && !event.altKey && key === "`") {
       event.preventDefault();
       toggleTerminal();
       return;
