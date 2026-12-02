@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-track="geral">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok Bot Workshop São Paulo · 04/12/2026 · Guia do lab</title>
+  <meta name="description" content="Guia do Grok Bot Workshop São Paulo. Sexta, 04/12/2026, 14h–18h BRT, na Zup IT Innovation. Condução de Emerson Delatorre. Comunidade SpaceXSI.">
+  <meta name="theme-color" content="#0a0c0b" id="theme-color">
+  <link rel="canonical" href="https://fazedordecodigo.github.io/workshop-grok-bot-sp/">
+  <meta property="og:title" content="Grok Bot Workshop São Paulo · 04/12/2026">
+  <meta property="og:description" content="Guia do lab para a sala e para a transmissão. 14h–18h BRT. Comunidade SpaceXSI.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://fazedordecodigo.github.io/workshop-grok-bot-sp/">
+  <meta property="og:image" content="https://fazedordecodigo.github.io/workshop-grok-bot-sp/assets/hero-capivara.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var store = localStorage;
+      var theme = store.getItem("gbw-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-theme", theme);
+      if (store.getItem("gbw-motion") === "paused") document.documentElement.setAttribute("data-motion", "paused");
+      if (store.getItem("gbw-matrix") === "on") document.documentElement.setAttribute("data-matrix", "true");
+      if (store.getItem("gbw-konami") === "on") document.documentElement.setAttribute("data-konami", "on");
+      var track = store.getItem("gbw-track");
+      if (track === "tecnica" || track === "geral") document.documentElement.setAttribute("data-track", track);
+    } catch (err) { /* a página segue no tema escuro */ }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo-plate" href="#conteudo" aria-label="Fazedor de Código, início do guia">
+        <img src="assets/logo.svg" alt="Fazedor de Código" width="184" height="36">
+      </a>
+      <nav class="nav" aria-label="Seções do guia">
+        <a href="#agenda">Agenda</a>
+        <a href="#apresentacao">Apresentação</a>
+        <a href="#casos">Casos</a>
+        <a href="#fundamentos">Fundamentos</a>
+        <a href="#hands-on">Hands-on</a>
+        <a href="#desafio">Desafio</a>
+      </nav>
+      <div class="header-actions">
+        <p class="matrix-chip">Frequência matrix</p>
+        <button type="button" class="btn btn-ghost" id="theme-toggle" aria-pressed="false">Usar tema claro</button>
+        <button type="button" class="btn btn-ghost" id="motion-toggle" aria-pressed="false">Pausar animações</button>
+        <button type="button" class="btn btn-ghost" id="terminal-open" aria-haspopup="dialog" aria-controls="terminal">Terminal</button>
+      </div>
+    </div>
+  </header>
+  <noscript>
+    <div class="wrap noscript-note">
+      <p>O texto, os links, as trilhas e as explicações funcionam sem JavaScript. Tema, cópia com um clique, checklist salvo, timer e terminal pedem JavaScript.</p>
+    </div>
+  </noscript>
+
+  <div id="konami-badge" class="konami-badge">
+    <p class="kicker">Modo oficina</p>
+    <p>Crachá de quem achou o código da capivara. A oficina continua a mesma: brief, handoff e revisão humana.</p>
+    <button type="button" class="btn btn-ghost" id="konami-off">Desligar modo secreto</button>
+  </div>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Comunidade SpaceXSI · sexta-feira · 04/12/2026 · 14h00–18h00 BRT</p>
+          <h1 id="titulo">Grok Bot Workshop São Paulo</h1>
+          <p class="lead">Rodando workflows com Grok Bot. Quatro horas para sair da cola entre ferramentas e deixar dois Bots passarem o trabalho, com você revisando antes de qualquer envio.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary js-youtube" href="#atualizar">Transmissão no YouTube</a>
+            <a class="btn btn-ghost" href="https://luma.com/7a3wkm3q" target="_blank" rel="noopener noreferrer">Página no Luma<span class="visually-hidden"> (abre em nova aba)</span></a>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Quando</dt>
+              <dd>04/12/2026, 14h00–18h00 (240 min, horário de Brasília)</dd>
+            </div>
+            <div>
+              <dt>Onde</dt>
+              <dd>Zup IT Innovation — Rua Pascoal Pais, 525, 3º e 4º andar, Brooklin, São Paulo - SP</dd>
+            </div>
+            <div>
+              <dt>Condução</dt>
+              <dd>Emerson Delatorre</dd>
+            </div>
+            <div>
+              <dt>Público</dt>
+              <dd>Técnicos e não técnicos, em português, com laptop</dd>
+            </div>
+          </dl>
+          <div class="callout">
+            <p><strong>Presencial esgotado.</strong> No Luma, em 01/12/2026, eram 90 vagas na sala e 311 pessoas na transmissão. A entrada agora é online, pelo YouTube.</p>
+            <p class="meta">Link da transmissão: <a class="js-youtube" data-youtube-label="placeholder" href="#atualizar">[INSERIR LINK DO YOUTUBE]</a></p>
+          </div>
+        </div>
+        <div class="mascot-block">
+          <div class="mascot-stage">
+            <div class="orbit orbit-a" aria-hidden="true"></div>
+            <div class="orbit orbit-b" aria-hidden="true"></div>
+            <button type="button" class="capivara-hit" aria-describedby="capivara-hint-1">
+              <img src="assets/hero-capivara.webp" width="548" height="640" alt="Capivara do Fazedor de Código, de óculos e moletom, com um notebook no colo">
+            </button>
+          </div>
+          <p id="capivara-hint-1" class="visually-hidden">Três cliques mostram uma dica da oficina.</p>
+          <div class="secret" hidden tabindex="-1" role="note" aria-label="Dica da capivara">
+            <p>A capivara não aperta enviar. Ela aponta: escreva as quatro partes do pedido, passe as notas para o próximo Bot e leia o rascunho antes de mandar. Oficina de tecnologia, com café no meio e revisão humana no fim.</p>
+            <button type="button" class="btn btn-ghost" data-close-secret>Fechar dica</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atualizar" aria-labelledby="atualizar-titulo">
+      <div class="wrap">
+        <p class="kicker">Antes de sexta</p>
+        <h2 id="atualizar-titulo">O que ainda entra no guia</h2>
+        <p class="lead">Três campos ficam marcados até alguém da organização preencher. O aviso some quando o valor entra em <span class="mono">js/config.js</span>.</p>
+        <div class="stack">
+          <article class="placeholder" id="box-youtube">
+            <p class="flag">A atualizar antes do evento</p>
+            <h3>Transmissão no YouTube</h3>
+            <p>A sessão online é ao vivo pelo YouTube. Enquanto o link não chega, use a página do Luma para o status do evento.</p>
+            <p class="mono"><a class="js-youtube" data-youtube-label="placeholder" href="#atualizar">[INSERIR LINK DO YOUTUBE]</a></p>
+          </article>
+          <article class="placeholder" id="box-creditos">
+            <p class="flag">A atualizar antes do evento</p>
+            <h3>Créditos promocionais SpaceXSI</h3>
+            <p>Haverá acesso ou créditos promocionais da SpaceXSI para o workshop. Crie ou valide o login antes do dia, para não travar na abertura.</p>
+            <p id="creditos-texto">[CONFIRMAR forma de resgate dos créditos SpaceXSI]</p>
+            <p class="meta">A confirmar também: se vale para a sala e para o YouTube, ou só para a sala, e se o resgate chega no aviso de 48h ou no check-in.</p>
+          </article>
+          <article class="placeholder" id="box-wifi">
+            <p class="flag">A atualizar antes do evento</p>
+            <h3>Wi-Fi da sala</h3>
+            <p>Para quem está na Zup. Quem acompanha pelo YouTube não precisa desta rede.</p>
+            <p class="mono">Rede <span id="wifi-rede">[rede]</span> · senha <span id="wifi-senha">[senha]</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preparo" aria-labelledby="preparo-titulo">
+      <div class="wrap">
+        <p class="kicker">Aviso de 48h · leva cerca de 5 minutos</p>
+        <h2 id="preparo-titulo">O que preparar</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Checklist de chegada</h3>
+            <ol>
+              <li>Laptop carregado e carregador, para quem vem à Zup. Chegue a partir das 14h para o check-in.</li>
+              <li>Login do Grok Bot resolvido com os créditos da SpaceXSI, assim que a forma de resgate for confirmada.</li>
+              <li>Uma tarefa real da sua semana em que hoje você copia e cola entre ferramentas. Sem dado confidencial da empresa.</li>
+              <li>Opcional: uma conta pessoal ou de teste em Gmail, Google Docs, Google Sheets, Notion ou GitHub, para escapar de bloqueio de TI.</li>
+            </ol>
+            <p>Não precisa saber programar. Tem trilha geral e trilha técnica. A sessão é em português.</p>
+          </article>
+          <article class="card" id="guia-lab">
+            <h3>Guia do lab</h3>
+            <p>Esta página é o guia. Na sala, o QR Code abre o mesmo endereço.</p>
+            <div class="qr-plate">
+              <img src="assets/qr-guia.svg" width="168" height="168" alt="QR Code do guia do lab, no endereço fazedordecodigo.github.io/workshop-grok-bot-sp">
+            </div>
+            <p class="mono">https://fazedordecodigo.github.io/workshop-grok-bot-sp/</p>
+          </article>
+        </div>
+        <article class="card u-mt" id="se-travar">
+          <h3>Se travar no dia</h3>
+          <ul>
+            <li><strong>Crédito ou login atrasou.</strong> Na sala, trabalhem em dupla: uma pessoa opera o Grok Bot, a outra escreve o brief e revisa o rascunho. No YouTube, monte o fluxo aqui e rode quando a conta ativar.</li>
+            <li><strong>Sem laptop, ou pelo celular.</strong> Acompanhe os checkpoints e responda no chat com 1 ou 2.</li>
+            <li><strong>A TI bloqueou o conector.</strong> Fique na Trilha Geral: entre com texto colado ou link público, e use gatilho por horário ou por e-mail pessoal.</li>
+            <li><strong>A rede da sala oscilou.</strong> Os dois primeiros checkpoints seguem neste guia. O teste ao vivo espera a rede voltar.</li>
+            <li><strong>O relógio apertou.</strong> A rotina automática pode virar bônus do desafio da semana. O combinado é todo mundo sair com o nível mínimo: dois Bots, handoff e um rascunho.</li>
+          </ul>
+        </article>
+        <h3>No fim destas 4 horas você consegue</h3>
+        <ol>
+          <li>Transformar uma tarefa recorrente em um brief de 4 partes: entrega, fontes, checagens e quando parar para perguntar.</li>
+          <li>Configurar 2 Bots com papéis únicos, Pesquisador e Redator, passando contexto entre si.</li>
+          <li>Salvar um bom resultado como skill e configurar um gatilho ou rotina com revisão humana antes de qualquer envio.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="agenda" aria-labelledby="agenda-titulo">
+      <div class="wrap">
+        <p class="kicker">14h00–18h00 BRT · 240 min · condução solo</p>
+        <h2 id="agenda-titulo">Agenda</h2>
+        <p class="lead">Nove blocos. Três janelas em que o Emerson lê o chat do YouTube. No hands-on, o termômetro do chat é contínuo: 1 significa concluído, 2 significa travado.</p>
+        <ol class="timeline">
+          <li class="slot" id="bloco-boas-vindas">
+            <p class="meta">14h00–14h30 · 30 min</p>
+            <h3>Boas-vindas e check-in</h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Check-in, Wi-Fi, tomadas, ativação dos créditos SpaceXSI se o resgate for no local, e o QR Code deste guia.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Tela de abertura, mensagem fixada com os 3 momentos de chat e o link deste guia.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot">
+            <p class="meta">14h30–14h40 · 10 min</p>
+            <h3><a href="#apresentacao">Apresentação</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>A promessa: você é a cola, e depois os Bots são a cola. Escada de delegação e as 3 partes do Bot.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>A mesma fala, com a câmera aberta e a mensagem fixada no chat.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot">
+            <p class="meta">14h40–15h10 · 30 min</p>
+            <h3><a href="#casos">Inspiração: 5 casos de uso</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Cinco casos reais. Por volta de 15h05, micro-demo de 5 minutos: o mesmo pedido em prompt vago e em brief de 4 partes, no caso da reunião.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Acompanhem a tela e votem no chat, de 1 a 5, qual caso mais dói na rotina.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot is-window" id="janela-1">
+            <p class="badge">Janela do YouTube #1 · 15h38 · 2 min</p>
+            <p class="meta">15h10–15h40 · 30 min</p>
+            <h3><a href="#fundamentos">Fluxos confiáveis e demo guiada</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Brief, memória, skills, Teach a task, rotinas, handoff, login seguro, nuvem e computador local, Cloud Agents. Por volta de 15h30, demo guiada de cerca de 10 minutos, ponta a ponta, em conta de demonstração.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Às 15h38 o Emerson olha o chat e responde as 2 dúvidas mais votadas ou repetidas, antes do coffee.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot" id="coffee">
+            <p class="meta">15h40–16h10 · 30 min</p>
+            <h3>Coffee break e networking</h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Café, conversa e suporte para quem travou em login ou crédito.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Cartela de intervalo. Tempo de escolher o caso e rascunhar o brief com este guia.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot is-window" id="janela-2">
+            <p class="badge">Janela do YouTube #2 · 16h27 · 3 min</p>
+            <p class="meta">16h10–16h30 · 20 min</p>
+            <h3><a href="#definir">Definição do seu caso de uso</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Escolha da trilha, brief de 4 partes e desenho dos 2 Bots. Duplas de validação de 3 minutos.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Às 16h27 o Emerson lê 1 ou 2 briefs do chat e valida ao vivo.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot">
+            <p class="meta">16h30–17h20 · 50 min</p>
+            <h3><a href="#hands-on">Hands-on: bots para trabalhar</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Quatro checkpoints: 10, 12, 14 e 14 minutos. Quem termina ajuda quem está ao lado. O Emerson circula nos pontos travados.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>O timer fica na tela. A cada virada de checkpoint, cerca de 1 minuto, o termômetro do chat: 1 = concluído, 2 = travado.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot">
+            <p class="meta">17h20–17h45 · 25 min</p>
+            <h3><a href="#desafio">Showcase, destravamento e desafio</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Duas pessoas mostram o rascunho, cerca de 5 minutos cada. Um resultado do YouTube é lido. Destravamento ao vivo e escolha do desafio da semana.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>Mandem o resultado ou o bloqueio no chat. Um caso é comentado ao vivo.</p>
+              </div>
+            </div>
+          </li>
+          <li class="slot is-window" id="janela-3">
+            <p class="badge">Janela do YouTube #3 · Q&amp;A alternado</p>
+            <p class="meta">17h45–18h00 · 15 min</p>
+            <h3><a href="#fechamento">Fechamento e Q&amp;A</a></h3>
+            <div class="grid-2">
+              <div>
+                <h4>Na sala</h4>
+                <p>Uma pergunta da sala, uma do YouTube, próximos passos, feedback e a foto oficial.</p>
+              </div>
+              <div>
+                <h4>No YouTube</h4>
+                <p>As mesmas perguntas do chat. Os links finais ficam na descrição e no chat.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="meta">Total: 240 min · 14h00–18h00 BRT</p>
+      </div>
+    </section>
+
+    <section class="section" id="apresentacao" aria-labelledby="apresentacao-titulo">
+      <div class="wrap stack">
+        <div>
+          <p class="kicker">14h30–14h40 · apresentação</p>
+          <h2 id="apresentacao-titulo">De você para os seus Bots</h2>
+          <p class="lead">A cola sai das suas mãos. O pedido fica claro, o trabalho anda, e o envio continua com você.</p>
+        </div>
+
+        <article class="card" id="cola">
+          <h3>Você é a cola. Depois, seus Bots são a cola.</h3>
+          <div class="grid-2">
+            <div>
+              <h4>Hoje, você é a cola entre as ferramentas</h4>
+              <ol>
+                <li>Você leva informação de uma ferramenta para outra. Copiar e colar.</li>
+                <li>Você vigia e-mails, issues e alertas. Checar e rechecar.</li>
+                <li>Você começa todo chat novo do zero. Explicar tudo de novo.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>Depois desta sessão, seus Bots são a cola</h4>
+              <ol>
+                <li>Um Bot passa as notas para o próximo. Eles passam o trabalho adiante.</li>
+                <li>Um e-mail, uma issue ou um alerta inicia o trabalho. Eles começam sozinhos.</li>
+                <li>Cada Bot lembra o que você prefere. Eles lembram o trabalho.</li>
+              </ol>
+            </div>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Imagina que você é quem leva o recado da cozinha para a sala e da sala para o quarto, o dia inteiro. Cansa, e o recado às vezes se perde. O Bot é um ajudante que leva o recado no seu lugar. Você só confere antes de o recado sair de casa.</p>
+          </details>
+        </article>
+
+        <article class="card" id="escada">
+          <h3>De fazer perguntas a delegar trabalhos inteiros</h3>
+          <ol class="ladder">
+            <li>
+              <span class="step-no">1</span>
+              <div>
+                <strong>Você pergunta.</strong>
+                <p>Um chatbot responde.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">2</span>
+              <div>
+                <strong>Você faz uma tarefa.</strong>
+                <p>Um copiloto te ajuda.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
+              <div>
+                <strong>Um Bot faz um job.</strong>
+                <p>Ele trabalha para você.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">4</span>
+              <div>
+                <strong>Bots trabalham em time.</strong>
+                <p>Bots dividem o trabalho.</p>
+              </div>
+            </li>
+          </ol>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Primeiro o ajudante só responde quando você pergunta, como um colega que espera a sua vez. Depois ele ajuda você a fazer. No degrau de cima, ele faz o trabalho e te mostra. No último, dois ajudantes dividem: um junta os fatos, o outro escreve. Você ainda olha o resultado.</p>
+          </details>
+        </article>
+
+        <article class="card" id="tres-partes">
+          <h3>Monte cada Bot com 3 partes</h3>
+          <div class="diagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" role="img" aria-labelledby="d1t d1d">
+              <title id="d1t">Três partes do Bot</title>
+              <desc id="d1d">Um job, um computador na nuvem compartilhado pelos Bots, e os apps que você conecta.</desc>
+              <rect class="node-accent" x="16" y="36" width="250" height="100" rx="4"></rect>
+              <text class="on-accent" x="141" y="94" text-anchor="middle">Um job</text>
+              <path class="line" d="M276 86 H326"></path>
+              <rect class="node" x="336" y="36" width="288" height="100" rx="4"></rect>
+              <text class="label" x="480" y="94" text-anchor="middle">Um computador</text>
+              <path class="line" d="M634 86 H684"></path>
+              <rect class="node" x="694" y="36" width="250" height="100" rx="4"></rect>
+              <text class="label" x="819" y="94" text-anchor="middle">Apps</text>
+            </svg>
+          </div>
+          <p class="meta">Diagrama das 3 partes. No celular, deslize para o lado. A explicação está no texto.</p>
+          <ul>
+            <li><strong>Um job.</strong> Dê a cada Bot um job claro. Uma tarefa, um papel.</li>
+            <li><strong>Um computador.</strong> Seus Bots dividem um computador na nuvem.</li>
+            <li><strong>Apps.</strong> O Bot usa os apps que você conecta, como o Gmail. Conecte apps e arquivos uma vez.</li>
+          </ul>
+          <p>Exemplo de job, no Bot de viagens e despesas: “Inscreva-me no mesmo evento do ano passado e lance a despesa.” Ele acha o recibo do ano passado no Gmail e consulta o site do evento. No <a href="#caso-3">caso 3</a>, a entrega do workshop para na checklist, para você aprovar antes de qualquer compra. Um teste faz trabalho real: use um exemplo seguro.</p>
+          <h4>Apps deste workshop</h4>
+          <ul class="chips">
+            <li>Gmail</li>
+            <li>Google Calendar</li>
+            <li>Google Docs</li>
+            <li>Google Sheets</li>
+            <li>Notion</li>
+            <li>GitHub</li>
+          </ul>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Todo ajudante precisa de três coisas: o recado do que fazer, uma mesa para trabalhar e as gavetas que ele pode abrir. O recado é o job. A mesa fica na nuvem, e os dois ajudantes compartilham essa mesa. As gavetas são o e-mail, o calendário, as notas e o resto. Você entrega a chave uma vez. Ele não adivinha senha.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="casos" aria-labelledby="casos-titulo">
+      <div class="wrap stack">
+        <div>
+          <p class="kicker">14h40–15h10 · inspiração</p>
+          <h2 id="casos-titulo">Cinco casos de uso</h2>
+          <p class="lead">Todos seguem job, computador e apps, com revisão humana antes do envio. Três de negócio e operação, dois com um pé em produto e engenharia. No YouTube, vote de 1 a 5 no chat. Aqui a marcação fica só no seu navegador.</p>
+        </div>
+        <fieldset class="vote">
+          <legend>Qual caso mais dói na sua rotina?</legend>
+          <label><input type="radio" name="dor" value="1"> 1 · Prep de reuniões</label>
+          <label><input type="radio" name="dor" value="2"> 2 · Radar semanal de entregas</label>
+          <label><input type="radio" name="dor" value="3"> 3 · Inscrições e despesas</label>
+          <label><input type="radio" name="dor" value="4"> 4 · Voz do cliente</label>
+          <label><input type="radio" name="dor" value="5"> 5 · Issue no GitHub</label>
+        </fieldset>
+
+        <article class="card" id="caso-1">
+          <p class="kicker">1 · Negócios / liderança · micro-demo por volta de 15h05</p>
+          <h3>Prep automático de reuniões</h3>
+          <p>Ferramentas: Google Calendar, Notion e Gmail. O Bot lê o convite, as notas anteriores e as threads abertas. Entrega uma página com participantes, decisões anteriores e 3 perguntas. Cita os links. Se faltar pauta, para e pergunta.</p>
+          <ol>
+            <li>Ler o convite no Google Calendar.</li>
+            <li>Ler as notas da última reunião no Notion.</li>
+            <li>Ler as conversas em aberto no Gmail.</li>
+            <li>Entregar uma página: quem vem, o que foi decidido, 3 perguntas.</li>
+            <li>Citar a fonte de cada afirmação.</li>
+            <li>Se não houver pauta, parar e perguntar. Não inventar a pauta.</li>
+          </ol>
+          <div class="compare">
+            <article class="is-vague">
+              <h4>Prompt vago</h4>
+              <p>Seu Bot tem que adivinhar o resto.</p>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Para comparar na micro-demo</p>
+                  <button type="button" class="btn btn-ghost" data-copy="brief-vago">Copiar</button>
+                </div>
+                <pre id="brief-vago">Me prepara pra 14h.</pre>
+              </div>
+            </article>
+            <article class="is-good">
+              <h4>Brief de 4 partes</h4>
+              <p>Entrega, leitura, checagem, e quando parar.</p>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Caso 1 · copiar no Bot</p>
+                  <button type="button" class="btn btn-ghost" data-copy="caso1-brief">Copiar</button>
+                </div>
+                <pre id="caso1-brief">O que ele entrega: escreva uma página para me preparar para a reunião das 14h: quem vem, o que decidimos da última vez e 3 perguntas para fazer.
+O que ele lê: leia o convite no Google Calendar, minhas notas da última reunião no Notion e as conversas em aberto no Gmail.
+O que ele checa: cite a fonte de cada afirmação.
+Quando parar e perguntar: se não houver pauta, pare e me pergunte.</pre>
+              </div>
+            </article>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>É arrumar a mochila antes da aula. Olhar o convite para ver quem vai, o caderno da última aula para ver o que já foi combinado, e os bilhetes que ainda estão sem resposta. Aí montar uma folha com três perguntas. Se ninguém disse qual é o assunto da aula, o ajudante levanta a mão em vez de inventar.</p>
+          </details>
+        </article>
+
+        <article class="card" id="caso-2">
+          <p class="kicker">2 · Operações / vendas / CS</p>
+          <h3>Radar semanal de entregas</h3>
+          <p>Ferramentas: Gmail, Google Sheets e um rascunho no Gmail ou no Google Docs. A rotina observa e-mails com um marcador ou assunto específico, ou respostas de formulário. Cada entrega entra na planilha. O resumo da semana fica em rascunho para revisão humana.</p>
+          <ol>
+            <li>Escolher um único marcador ou assunto no Gmail. Uma caixa cheia, sem filtro, faria a rotina rodar o dia todo.</li>
+            <li>Registrar cada entrega numa linha do Google Sheets.</li>
+            <li>Gerar o rascunho do resumo semanal no Gmail ou no Google Docs.</li>
+            <li>Você lê, edita se precisar, e só então envia ou descarta.</li>
+          </ol>
+          <div class="prompt">
+            <div class="prompt-bar">
+              <p class="meta">Caso 2 · brief de 4 partes</p>
+              <button type="button" class="btn btn-ghost" data-copy="caso2-brief">Copiar</button>
+            </div>
+            <pre id="caso2-brief">O que ele entrega: um rascunho de resumo semanal no Gmail ou no Google Docs, para eu revisar. Não envie.
+O que ele lê: e-mails no Gmail com o marcador ou o assunto que eu indicar, ou respostas de formulário. Registre cada entrega numa linha do Google Sheets.
+O que ele checa: cada item do resumo aponta para a linha da planilha ou para o e-mail de origem.
+Quando parar e perguntar: se não houver e-mail novo nesse marcador, ou se o assunto estiver ambíguo, pare e me pergunte. Não invente entrega.</pre>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>É a lista da semana na porta da geladeira. Cada bilhete importante vira uma linha. No fim da semana, o ajudante escreve o resuminho. Você lê em voz alta antes de mandar para a família. Se não chegou bilhete novo, ele pergunta, em vez de inventar que alguém já fez a tarefa.</p>
+          </details>
+        </article>
+
+        <article class="card" id="caso-3">
+          <p class="kicker">3 · Administrativo / operações</p>
+          <h3>Triagem de inscrições e despesas recorrentes</h3>
+          <p>Ferramentas: Gmail e o computador na nuvem, que abre a página do evento ou do fornecedor. A entrega é um checklist para você aprovar. Não há compra antes da sua aprovação.</p>
+          <ol>
+            <li>Buscar o recibo anterior no Gmail.</li>
+            <li>Consultar a página do evento ou do fornecedor no computador na nuvem.</li>
+            <li>Devolver o checklist ou o formulário pronto: data, valor, fornecedor e o que a página pede agora.</li>
+            <li>Você aprova, pede ajuste ou descarta. Sem compra e sem envio automático.</li>
+          </ol>
+          <div class="prompt">
+            <div class="prompt-bar">
+              <p class="meta">Caso 3 · brief de 4 partes</p>
+              <button type="button" class="btn btn-ghost" data-copy="caso3-brief">Copiar</button>
+            </div>
+            <pre id="caso3-brief">O que ele entrega: um checklist pronto para eu aprovar, antes de qualquer compra ou inscrição. Não compre e não envie pagamento.
+O que ele lê: o recibo anterior no Gmail e a página do evento ou do fornecedor, no computador na nuvem.
+O que ele checa: data, valor e fornecedor do recibo anterior, e o que a página atual pede. Cite os links.
+Quando parar e perguntar: se não achar o recibo, ou se a página não confirmar o item, pare e me pergunte.</pre>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Antes de comprar de novo o mesmo passeio, o ajudante acha o papel da compra antiga e abre a página de hoje. Ele monta uma listinha do que conferir. Aí ele te pergunta: pode? Sem o seu sim, ninguém gasta o dinheiro.</p>
+          </details>
+        </article>
+
+        <article class="card" id="caso-4">
+          <p class="kicker">4 · Produto / negócio e tech</p>
+          <h3>Da voz do cliente ao comunicado</h3>
+          <p>Ferramentas: Gmail ou Google Forms, Notion, e dois Bots. O Pesquisador junta os relatos e cruza com a base. O Redator aplica uma skill e rascunha a resposta ou a nota de atualização.</p>
+          <ol>
+            <li>O Pesquisador coleta relatos e dúvidas no Gmail ou no Google Forms.</li>
+            <li>Ele cruza com a base de conhecimento no Notion.</li>
+            <li>Ele manda notas estruturadas ao chat do Redator. Isso é o handoff: a passagem do trabalho.</li>
+            <li>O Redator usa a skill salva e escreve o rascunho.</li>
+            <li>Você revisa. O envio é seu.</li>
+          </ol>
+          <div class="prompt">
+            <div class="prompt-bar">
+              <p class="meta">Caso 4 · briefs dos dois Bots</p>
+              <button type="button" class="btn btn-ghost" data-copy="caso4-brief">Copiar</button>
+            </div>
+            <pre id="caso4-brief">Bot Pesquisador
+O que ele entrega: notas estruturadas para o Bot Redator, sem redigir o comunicado.
+O que ele lê: relatos e dúvidas no Gmail ou no Google Forms, cruzados com a base no Notion.
+O que ele checa: cada ponto cita a mensagem ou a página. Separe fato do que ainda está em aberto.
+Quando parar e perguntar: se a base não cobrir a dúvida, pare e marque o buraco. Não invente regra.
+
+Bot Redator
+O que ele entrega: rascunho de resposta ou nota de atualização, usando a skill salva. Não envie.
+O que ele lê: somente as notas do Pesquisador.
+O que ele checa: o rascunho não traz fato fora das notas.
+Quando parar e perguntar: se as notas pedirem uma decisão que não está na base, pare e me pergunte.</pre>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Chegam vários bilhetes de colegas contando o que aconteceu. Um ajudante lê os bilhetes e o caderno de regras, e anota só o que está escrito. O outro ajudante pega essas anotações e escreve a resposta, no jeito que vocês já combinaram. Quem entrega o papel na mão de alguém é você.</p>
+          </details>
+        </article>
+
+        <article class="card" id="caso-5">
+          <p class="kicker">5 · Engenharia · demo guiada por volta de 15h30</p>
+          <h3>Nova issue no GitHub, rascunho de update</h3>
+          <p>Ferramentas: GitHub, Notion, e o rascunho no Gmail, no Google Docs ou no Notion. A rotina dispara com uma issue ou um PR novo, ou com um e-mail técnico de teste. O Pesquisador levanta contexto e causa provável. O Redator, com a skill de formato, entrega o rascunho para revisão humana. A demo usa conta limpa, sem dado real de cliente.</p>
+          <ol>
+            <li>A rotina dispara com uma nova issue, um PR ou um e-mail.</li>
+            <li>O Pesquisador busca contexto no GitHub e no Notion.</li>
+            <li>O Pesquisador manda as notas ao Redator.</li>
+            <li>O Redator escreve o rascunho com a skill salva.</li>
+            <li>O Redator mostra o rascunho no chat dele.</li>
+            <li>Você edita se precisar e decide enviar, guardar ou descartar.</li>
+          </ol>
+          <div class="prompt">
+            <div class="prompt-bar">
+              <p class="meta">Caso 5 · briefs dos dois Bots</p>
+              <button type="button" class="btn btn-ghost" data-copy="caso5-brief">Copiar</button>
+            </div>
+            <pre id="caso5-brief">Bot Pesquisador
+O que ele entrega: notas com contexto e causa provável para o Bot Redator. Não escreva o update.
+O que ele lê: a issue ou o PR novo no GitHub, ou o e-mail técnico no Gmail, e o contexto no repositório e no Notion.
+O que ele checa: link da issue ou do PR em cada afirmação.
+Quando parar e perguntar: se a causa não estiver na fonte, pare e diga o que falta. Não chute.
+
+Bot Redator
+O que ele entrega: rascunho de update no Gmail, no Google Docs ou no Notion, com a skill de formato. Não envie.
+O que ele lê: somente as notas do Pesquisador.
+O que ele checa: o formato da skill e nenhum dado extra.
+Quando parar e perguntar: se faltar impacto ou causa, pare e me pergunte.</pre>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Apareceu um pedido novo na caixa de sugestões. Um ajudante junta o que já sabemos sobre aquele pedido e de onde veio a informação. O outro escreve a notícia, no formato de sempre. Você lê a notícia antes de ela ir para o mural.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="fundamentos" aria-labelledby="fundamentos-titulo">
+      <div class="wrap stack">
+        <div>
+          <p class="kicker">15h10–15h40 · acerte de primeira</p>
+          <h2 id="fundamentos-titulo">Fluxos confiáveis</h2>
+          <p class="lead">Fale com o Bot como falaria com um colega novo. A demo guiada, por volta de 15h30, percorre o caso da issue até o rascunho. Às 15h38 tem a primeira janela do chat.</p>
+        </div>
+
+        <article class="card" id="brief">
+          <h3>Brief de 4 partes, no lugar do prompt vago</h3>
+          <div class="diagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="d2t d2d">
+              <title id="d2t">Prompt vago ao lado do brief de 4 partes</title>
+              <desc id="d2d">À esquerda, um pedido curto que obriga o Bot a adivinhar. À direita, entrega, leitura, checagem e quando parar para perguntar.</desc>
+              <rect class="node" x="16" y="24" width="430" height="232" rx="4"></rect>
+              <text class="label" x="40" y="64">Prompt vago</text>
+              <text class="small" x="40" y="110">“Me prepara pra 14h.”</text>
+              <text class="small" x="40" y="150">O Bot tem que adivinhar o resto.</text>
+              <rect class="node-soft" x="490" y="24" width="454" height="232" rx="4"></rect>
+              <text class="label" x="514" y="64">Brief de 4 partes</text>
+              <text class="small" x="514" y="110">1 · O que ele entrega</text>
+              <text class="small" x="514" y="146">2 · O que ele lê</text>
+              <text class="small" x="514" y="182">3 · O que ele checa</text>
+              <text class="small" x="514" y="218">4 · Quando parar e perguntar</text>
+            </svg>
+          </div>
+          <p class="meta">Diagrama do brief. No celular, deslize para o lado.</p>
+          <div class="prompt">
+            <div class="prompt-bar">
+              <p class="meta">Modelo do slide, com as ferramentas do caso 1</p>
+              <button type="button" class="btn btn-ghost" data-copy="brief-bom">Copiar</button>
+            </div>
+            <pre id="brief-bom">O que ele entrega: escreva uma página para me preparar para a reunião das 14h: quem vem, o que decidimos da última vez e 3 perguntas para fazer.
+O que ele lê: leia o convite, minhas notas da última reunião e as conversas em aberto.
+O que ele checa: cite a fonte de cada afirmação.
+Quando parar e perguntar: se não houver pauta, pare e me pergunte.</pre>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>“Prepara meu lanche” é curto demais. O pedido completo é: monta um sanduíche de queijo, olha o que tem na geladeira, confere se o pão está bom e me chama se faltar queijo. São quatro partes: o que entregar, o que olhar, o que conferir, e quando parar para perguntar.</p>
+          </details>
+        </article>
+
+        <article class="card" id="memoria">
+          <h3>Um Bot lembra o que você prefere</h3>
+          <ul>
+            <li>Cada Bot tem a própria memória.</li>
+            <li>Diga uma vez: “Lembre que prefiro tabelas.”</li>
+            <li>Dê um job a cada Bot, e a memória dele fica focada nesse job.</li>
+          </ul>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Cada ajudante tem um caderninho só dele. Se você diz “eu gosto de listas”, ele anota naquele caderno. O caderno do outro ajudante não se mistura. Por isso cada um tem um emprego só: a memória fica no assunto certo.</p>
+          </details>
+        </article>
+
+        <article class="card" id="skills">
+          <h3>Salve o que funcionou como uma skill</h3>
+          <ol>
+            <li>Uma boa execução: o Bot acerta o job.</li>
+            <li>Salve como skill: ele guarda os passos e as checagens.</li>
+            <li>Peça pelo nome.</li>
+            <li>Use de novo: ele repete os passos em trabalho novo.</li>
+          </ol>
+          <p>Skills privadas: seus Bots usam as skills que você salva.</p>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Quando o bolo fica bom, você guarda a receita com um nome. Na próxima, pede “a receita do bolo”, em vez de explicar de novo cada colher. A receita fica com você. Os ajudantes usam a sua, não a de outra casa.</p>
+          </details>
+        </article>
+
+        <article class="card" id="ensinar">
+          <h3>Ensine uma tarefa</h3>
+          <p>Mostre um job ao Bot uma vez, e ele aprende os passos.</p>
+          <ol>
+            <li>Comece uma gravação. Clique em + no chat e escolha “Teach a task”.</li>
+            <li>Mostre uma vez. Faça o job no navegador enquanto o Bot observa.</li>
+            <li>Ele salva uma skill. Leia os passos e teste em algo seguro.</li>
+          </ol>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>É mostrar com o dedo, uma vez, como se faz. O ajudante olha e anota os passos. Depois você lê a receita e testa com um brinquedo que pode errar, não com a coisa importante da casa.</p>
+          </details>
+        </article>
+
+        <article class="card" id="rotinas">
+          <h3>Trabalho que começa sozinho</h3>
+          <p>A rotina começa por agenda ou quando algo acontece nos apps. Ela roda na nuvem. Diga quando, como todo dia útil às 8h. Um teste faz trabalho real, então use um exemplo seguro.</p>
+          <div class="diagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" role="img" aria-labelledby="d3t d3d">
+              <title id="d3t">Fluxo de uma rotina com revisão humana</title>
+              <desc id="d3d">Um gatilho inicia a rotina na nuvem, ela registra no Google Sheets, prepara um rascunho e para em você, que envia ou descarta.</desc>
+              <rect class="node-accent" x="16" y="48" width="160" height="88" rx="4"></rect>
+              <text class="on-accent" x="96" y="98" text-anchor="middle">1 · Gatilho</text>
+              <rect class="node" x="200" y="48" width="160" height="88" rx="4"></rect>
+              <text class="label" x="280" y="98" text-anchor="middle">2 · Nuvem</text>
+              <rect class="node" x="384" y="48" width="176" height="88" rx="4"></rect>
+              <text class="label" x="472" y="98" text-anchor="middle">3 · Registro</text>
+              <rect class="node" x="584" y="48" width="176" height="88" rx="4"></rect>
+              <text class="label" x="672" y="98" text-anchor="middle">4 · Rascunho</text>
+              <rect class="node-accent" x="784" y="48" width="160" height="88" rx="4"></rect>
+              <text class="on-accent" x="864" y="98" text-anchor="middle">5 · Você</text>
+            </svg>
+          </div>
+          <p class="meta">Diagrama da rotina. No celular, deslize para o lado.</p>
+          <h4>Escolha o que dispara</h4>
+          <ol>
+            <li><strong>O que dispara.</strong> Um novo e-mail, uma nova issue ou um horário da agenda. Apps deste fluxo: Gmail, GitHub, Notion, Calendar e Sheets.</li>
+            <li><strong>Onde ela observa.</strong> Um único marcador, repositório ou agenda.</li>
+            <li><strong>Mantenha o foco.</strong> Uma rotina que dispara a cada e-mail de uma caixa cheia roda o dia todo.</li>
+          </ol>
+          <h4>O que acontece quando uma rotina roda</h4>
+          <ol>
+            <li>Chega um e-mail no Gmail ou uma issue no GitHub.</li>
+            <li>A rotina começa na nuvem.</li>
+            <li>Ela registra tudo no Google Sheets.</li>
+            <li>Ela prepara um rascunho no Gmail ou no Docs.</li>
+            <li>Você revisa, depois envia ou descarta.</li>
+          </ol>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>É um despertador, ou uma campainha. “Todo dia às 8” ou “quando chegar um bilhete com esta etiqueta”. O ajudante começa sozinho, anota numa lista e deixa o recado pronto na mesa. Quem decide se o recado sai de casa é você. E a campainha não pode tocar para cada barulho da rua, senão ela não para.</p>
+          </details>
+        </article>
+
+        <article class="card" id="handoff">
+          <h3>Bots que passam o trabalho adiante</h3>
+          <p>Handoff é a passagem das notas de um Bot para o outro. Você vê o resultado no chat do Redator.</p>
+          <ol>
+            <li>Crie 2 Bots com um job cada.</li>
+            <li>Peça ao Pesquisador que mande as notas ao Redator.</li>
+            <li>O Redator escreve um rascunho. Você vê no chat do Redator.</li>
+          </ol>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Um colega junta as figurinhas e o outro cola no álbum. O primeiro não desenha a capa. Ele entrega o saquinho na mesa do segundo. Você olha o álbum antes de mostrar para a classe.</p>
+          </details>
+        </article>
+
+        <article class="card" id="template">
+          <h3>Compartilhe um Bot pronto como template</h3>
+          <ul>
+            <li>Compartilhe o Bot como link de template. Entram nome, descrição, skills e rotinas.</li>
+            <li>Tire chaves, links internos e dados de clientes antes de compartilhar.</li>
+            <li>Quem tem o link adiciona a própria cópia. Não recebe seus logins nem seus chats.</li>
+          </ul>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Você empresta a receita, não a chave da cozinha. Tira do papel o que é só da sua casa. Quem recebe faz uma cópia e usa os próprios ingredientes.</p>
+          </details>
+        </article>
+
+        <article class="card" id="login">
+          <h3>Quando um site pede login</h3>
+          <ol>
+            <li>Ele pede o seu login. Um formulário abre no chat.</li>
+            <li>Você faz login. Digite ali. Marque a caixa para salvar para a próxima vez, se quiser.</li>
+          </ol>
+          <p><strong>Nunca cole uma senha numa mensagem do chat.</strong></p>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Se a porta pede segredo, abre uma caixinha só para isso. Você fala o segredo dentro da caixinha. Não grita a senha no meio da sala, no meio da conversa.</p>
+          </details>
+        </article>
+
+        <article class="card" id="nuvem">
+          <h3>Nuvem e o seu computador</h3>
+          <p>O computador do Bot trabalha na nuvem. O seu computador é outra escolha: você decide se ele roda comandos aí.</p>
+          <ul>
+            <li>Sempre permitir</li>
+            <li>Perguntar sempre</li>
+            <li>Nunca permitir</li>
+          </ul>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>A mesa do ajudante fica na nuvem, que é a mesa dele. A sua mesa é o seu computador. Você escolhe se ele pode mexer nas suas gavetas: sempre, perguntando cada vez, ou nunca.</p>
+          </details>
+        </article>
+
+        <article class="card" id="cloud-agents">
+          <h3>Envie trabalho de código para Cloud Agents</h3>
+          <p>Cloud Agents são assistentes de código que trabalham numa tarefa por você. O Bot envia o trabalho de código para eles e traz o resultado.</p>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Quando o trabalho é de código, o seu ajudante pode pedir socorro a outro ajudante que mexe nas peças. Esse outro faz a tarefa e devolve o que fez. Você ainda olha o que voltou.</p>
+          </details>
+        </article>
+
+        <article class="card" id="travou">
+          <h3>Quando o Bot trava</h3>
+          <ol>
+            <li><strong>Repita a meta.</strong> Mande uma mensagem clara com o que você quer.</li>
+            <li><strong>Cheque os logins.</strong> Use o login no chat. Alguns sites exigem a tela do Bot.</li>
+            <li><strong>Atualize e resete.</strong> Tente atualizar o computador do Bot antes de resetar.</li>
+            <li><strong>Peça ajuda.</strong> Escreva o que pediu, o que houve e quando.</li>
+          </ol>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Se o ajudante para no meio do caminho, faça quatro coisas, nesta ordem. Diga de novo, bem claro, o que você queria. Veja se a porta do site está aberta com o login certo. Atualize a mesa dele antes de jogar tudo fora e começar do zero. Se ainda assim não andar, anote o que você pediu, o que aconteceu e a hora, e chame alguém.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hands-on" aria-labelledby="hands-titulo">
+      <div class="wrap stack">
+        <div class="grid-2">
+          <div>
+            <p class="kicker">16h10–17h20 · mão na massa</p>
+            <h2 id="hands-titulo">Dois Bots, um rascunho</h2>
+            <p class="lead">Um exemplo na demo, depois você constrói o seu. O fluxo tem seis etapas. As trilhas mudam a fonte e o tipo de rascunho. O mecanismo é o mesmo.</p>
+          </div>
+          <div class="mascot-block">
+            <button type="button" class="capivara-hit" aria-describedby="capivara-hint-2">
+              <img class="pointing" src="assets/capivara-aponta.webp" width="651" height="974" alt="Capivara do Fazedor de Código apontando para a frente, de óculos e moletom">
+            </button>
+            <p id="capivara-hint-2" class="visually-hidden">Três cliques mostram uma dica da oficina.</p>
+            <div class="secret" hidden tabindex="-1" role="note" aria-label="Dica da capivara">
+              <p>A capivara não aperta enviar. Ela aponta: escreva as quatro partes do pedido, passe as notas para o próximo Bot e leia o rascunho antes de mandar. Oficina de tecnologia, com café no meio e revisão humana no fim.</p>
+              <button type="button" class="btn btn-ghost" data-close-secret>Fechar dica</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" role="img" aria-labelledby="d4t d4d">
+            <title id="d4t">Fluxo de seis etapas, do gatilho à revisão humana</title>
+            <desc id="d4d">Nova issue ou e-mail, Pesquisador, handoff, Redator, rascunho e você revisa e envia.</desc>
+            <rect class="node-accent" x="12" y="40" width="140" height="88" rx="4"></rect>
+            <text class="on-accent" x="82" y="90" text-anchor="middle">1 · Gatilho</text>
+            <rect class="node" x="168" y="40" width="140" height="88" rx="4"></rect>
+            <text class="label" x="238" y="90" text-anchor="middle">2 · Pesquisa</text>
+            <rect class="node" x="324" y="40" width="140" height="88" rx="4"></rect>
+            <text class="label" x="394" y="90" text-anchor="middle">3 · Handoff</text>
+            <rect class="node" x="480" y="40" width="140" height="88" rx="4"></rect>
+            <text class="label" x="550" y="90" text-anchor="middle">4 · Redator</text>
+            <rect class="node" x="636" y="40" width="148" height="88" rx="4"></rect>
+            <text class="label" x="710" y="90" text-anchor="middle">5 · Rascunho</text>
+            <rect class="node-accent" x="800" y="40" width="148" height="88" rx="4"></rect>
+            <text class="on-accent" x="874" y="90" text-anchor="middle">6 · Você</text>
+          </svg>
+        </div>
+        <p class="meta">Seis etapas. No celular, deslize o diagrama. Os prompts de cada etapa estão na sua trilha.</p>
+
+        <article class="card" id="criterio">
+          <h3>Você terminou quando…</h3>
+          <div class="grid-2">
+            <div>
+              <h4>Nível mínimo, o essencial</h4>
+              <ul>
+                <li>O Pesquisador envia notas estruturadas para o chat do Redator.</li>
+                <li>O Redator devolve um rascunho pronto para revisão humana.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Nível completo, a meta do lab</h4>
+              <ul>
+                <li>Uma rotina, por horário, por e-mail novo no Gmail ou por issue no GitHub, dispara o fluxo.</li>
+                <li>As notas do Pesquisador chegam ao Redator com a skill salva.</li>
+                <li>Você recebe o rascunho para editar, enviar ou descartar.</li>
+              </ul>
+            </div>
+          </div>
+          <p>Sinais do lab: você vê as notas do Pesquisador no chat do Redator, e o rascunho chega para você revisar. No nível completo, um e-mail ou uma issue nova gera esse rascunho sozinho. Nada sai sem a sua revisão.</p>
+        </article>
+
+        <article class="card" id="definir">
+          <h3>Escolha a trilha e escreva o brief</h3>
+          <p>Das 16h10 às 16h30. Na sala, duplas de 3 minutos validam o brief. Às 16h27, segunda janela do YouTube: o Emerson lê um ou dois briefs do chat.</p>
+          <div class="grid-2">
+            <div>
+              <h4>Trilha Geral · negócios, sem código</h4>
+              <p>Gmail, Notion e Google Docs. O Pesquisador lê e-mail, texto ou página. Funciona mesmo sem conector corporativo: dá para colar o texto ou indicar um link público. O Redator gera o rascunho no Gmail ou o resumo no Google Docs ou no Notion, com uma skill salva.</p>
+            </div>
+            <div>
+              <h4>Trilha Técnica · devs</h4>
+              <p>GitHub, mais Gmail ou Notion. O Pesquisador lê uma issue ou um PR, ou um e-mail técnico de teste. O Redator gera o rascunho de update ou changelog no Gmail ou no Notion, com uma skill salva.</p>
+            </div>
+          </div>
+          <details class="eli5">
+            <summary>Explicando como para uma criança de 5 anos</summary>
+            <p>Os dois caminhos usam os mesmos dois ajudantes. Muda só de onde vem o recado e onde o texto pronto aparece. Se a porta da empresa não abrir, use um bilhete que você mesmo cola. O jogo continua.</p>
+          </details>
+        </article>
+
+        <article class="card timer" id="timer" aria-labelledby="timer-titulo">
+          <h3 id="timer-titulo">Timer de apoio, 50 minutos</h3>
+          <p>Opcional. Ele não começa sozinho. As faixas são 0–10, 10–22, 22–36 e 36–50. Na sala, quem termina o checkpoint ajuda quem está ao lado. No YouTube, a cada virada: 1 = concluído, 2 = travado.</p>
+          <p class="timer-clock" id="timer-clock" role="timer" aria-live="off"><span class="visually-hidden">Tempo decorrido </span><span id="timer-digits">00:00</span></p>
+          <p id="timer-status">Timer de apoio parado. Ele não começa sozinho.</p>
+          <div class="timer-actions">
+            <button type="button" class="btn btn-primary" id="timer-start">Iniciar timer</button>
+            <button type="button" class="btn btn-ghost" id="timer-pause">Pausar timer</button>
+            <button type="button" class="btn btn-ghost" id="timer-reset">Zerar timer</button>
+          </div>
+        </article>
+
+        <div>
+          <h3>Prompts prontos de cada etapa</h3>
+          <p class="only-no-js">As duas trilhas estão abertas, uma depois da outra. Com JavaScript, dá para alternar entre elas.</p>
+          <div class="track-switch" id="track-switch" role="tablist" aria-label="Trilha do hands-on">
+            <button type="button" role="tab" id="tab-geral" aria-controls="panel-geral" aria-selected="true">Trilha Geral</button>
+            <button type="button" role="tab" id="tab-tecnica" aria-controls="panel-tecnica" aria-selected="false" tabindex="-1">Trilha Técnica</button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-geral" aria-labelledby="tab-geral">
+          <h3>Trilha Geral · Gmail, Notion e Google Docs</h3>
+          <ol class="steps">
+            <li id="g-step-1">
+              <p class="step-kicker">Etapa 1 · Nova mensagem</p>
+              <h4>O gatilho é um e-mail ou um horário</h4>
+              <p>A rotina dispara com um e-mail novo. Nesta trilha o marcador do Gmail, ou um horário, inicia o Pesquisador.</p>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Copiar no passo da rotina</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p1">Copiar</button>
+                </div>
+                <pre id="g-p1">Quero uma rotina para um exemplo seguro.
+Disparo: um novo e-mail no Gmail com o marcador que eu indicar, ou um horário que eu disser.
+A rotina só aciona o Bot Pesquisador.
+Não envie e-mail. O resultado final tem que chegar para eu revisar.</pre>
+              </div>
+            </li>
+            <li id="g-step-2">
+              <p class="step-kicker">Etapa 2 · Pesquisador</p>
+              <h4>Só junta fatos</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Brief do Pesquisador</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p2">Copiar</button>
+                </div>
+                <pre id="g-p2">Você é o Bot Pesquisador. Seu único job é juntar fatos.
+
+Entrega: notas estruturadas para o Bot Redator, sem escrever a resposta final.
+Leitura: o e-mail, o texto ou a página do Notion que eu indicar.
+Checagem: cada fato cita a fonte.
+Parar e perguntar: se faltar a fonte ou o pedido, pare e me pergunte. Não invente.</pre>
+              </div>
+            </li>
+            <li id="g-step-3">
+              <p class="step-kicker">Etapa 3 · Handoff</p>
+              <h4>As notas mudam de mesa</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Mensagem no chat do Pesquisador</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p3">Copiar</button>
+                </div>
+                <pre id="g-p3">Reúna os fatos desta fonte e envie as notas para o chat do Bot Redator.
+Inclua: o que foi pedido, os fatos, a fonte de cada um e o que ficou em aberto.
+Não escreva o rascunho. Esse job é do Redator.</pre>
+              </div>
+            </li>
+            <li id="g-step-4">
+              <p class="step-kicker">Etapa 4 · Redator</p>
+              <h4>Só escreve rascunho</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Brief do Redator</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p4">Copiar</button>
+                </div>
+                <pre id="g-p4">Você é o Bot Redator. Seu único job é escrever rascunho.
+
+Entrega: um rascunho para revisão humana, no Gmail, no Google Docs ou no Notion. Não envie.
+Leitura: somente as notas que o Bot Pesquisador mandar no seu chat.
+Checagem: não acrescente fato que não esteja nas notas.
+Parar e perguntar: se as notas estiverem incompletas, pare e me pergunte.</pre>
+              </div>
+            </li>
+            <li id="g-step-5">
+              <p class="step-kicker">Etapa 5 · Rascunho</p>
+              <h4>Mostre o texto e salve a skill</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">No chat do Redator</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p5">Copiar</button>
+                </div>
+                <pre id="g-p5">Mostre o rascunho para eu revisar. Não envie.
+O formato ficou bom. Salve os passos e o formato como uma skill reutilizável com o nome rascunho-para-revisao.
+Na próxima, use essa skill.</pre>
+              </div>
+            </li>
+            <li id="g-step-6">
+              <p class="step-kicker">Etapa 6 · Você revisa e envia</p>
+              <h4>Este lembrete é seu, não é ordem de envio</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Lembrete humano</p>
+                  <button type="button" class="btn btn-ghost" data-copy="g-p6">Copiar</button>
+                </div>
+                <pre id="g-p6">Lembrete humano. Não cole isto como ordem de envio.
+Eu leio o rascunho.
+Eu edito se precisar.
+Só então eu envio ou descarto.
+O Bot não envia sozinho.</pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div role="tabpanel" id="panel-tecnica" aria-labelledby="tab-tecnica">
+          <h3>Trilha Técnica · GitHub, Gmail ou Notion</h3>
+          <ol class="steps">
+            <li id="t-step-1">
+              <p class="step-kicker">Etapa 1 · Nova issue ou e-mail técnico</p>
+              <h4>O gatilho é uma issue, um PR ou um e-mail de teste</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Copiar no passo da rotina</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p1">Copiar</button>
+                </div>
+                <pre id="t-p1">Quero uma rotina para um exemplo seguro.
+Disparo: uma nova issue no repositório que eu indicar, ou um e-mail técnico de teste no Gmail, ou um horário que eu disser.
+A rotina só aciona o Bot Pesquisador.
+Não publique e não envie. O rascunho chega para eu revisar.</pre>
+              </div>
+            </li>
+            <li id="t-step-2">
+              <p class="step-kicker">Etapa 2 · Pesquisador</p>
+              <h4>Só junta contexto e fatos</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Brief do Pesquisador</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p2">Copiar</button>
+                </div>
+                <pre id="t-p2">Você é o Bot Pesquisador. Seu único job é juntar fatos técnicos.
+
+Entrega: notas para o Bot Redator, com contexto e causa provável se estiver na fonte. Não escreva o update.
+Leitura: a issue ou o PR no GitHub, ou o e-mail técnico de teste, e a página relacionada no Notion.
+Checagem: cite o link da issue, do PR ou da página em cada afirmação.
+Parar e perguntar: se não der para achar a issue ou faltar contexto, pare e me pergunte. Não invente causa.</pre>
+              </div>
+            </li>
+            <li id="t-step-3">
+              <p class="step-kicker">Etapa 3 · Handoff</p>
+              <h4>As notas vão para o Redator</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Mensagem no chat do Pesquisador</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p3">Copiar</button>
+                </div>
+                <pre id="t-p3">Leia esta issue, este PR ou este texto de teste e envie notas ao chat do Bot Redator.
+Inclua: o que aconteceu, onde está o link, a causa provável se estiver na fonte, e o que ainda não sabemos.
+Não escreva o update. Esse job é do Redator.</pre>
+              </div>
+            </li>
+            <li id="t-step-4">
+              <p class="step-kicker">Etapa 4 · Redator</p>
+              <h4>Só escreve o rascunho de update</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Brief do Redator</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p4">Copiar</button>
+                </div>
+                <pre id="t-p4">Você é o Bot Redator. Seu único job é escrever o rascunho de update ou changelog.
+
+Entrega: rascunho para revisão humana, no Gmail, no Google Docs ou no Notion. Não envie e não publique.
+Leitura: somente as notas do Bot Pesquisador.
+Checagem: use a skill de formato quando ela existir. Não inclua dado que não esteja nas notas.
+Parar e perguntar: se as notas não trouxerem a causa ou o impacto, pare e me pergunte.</pre>
+              </div>
+            </li>
+            <li id="t-step-5">
+              <p class="step-kicker">Etapa 5 · Rascunho</p>
+              <h4>Mostre o texto e salve a skill</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">No chat do Redator</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p5">Copiar</button>
+                </div>
+                <pre id="t-p5">Mostre o rascunho de update para eu revisar. Não publique e não envie.
+O formato ficou bom. Salve os passos como uma skill com o nome update-para-revisao.
+Use essa skill nos próximos rascunhos.</pre>
+              </div>
+            </li>
+            <li id="t-step-6">
+              <p class="step-kicker">Etapa 6 · Você revisa e envia</p>
+              <h4>Este lembrete é seu, não é ordem de envio</h4>
+              <div class="prompt">
+                <div class="prompt-bar">
+                  <p class="meta">Lembrete humano</p>
+                  <button type="button" class="btn btn-ghost" data-copy="t-p6">Copiar</button>
+                </div>
+                <pre id="t-p6">Lembrete humano. Não cole isto como ordem de envio.
+Eu leio o rascunho de update.
+Eu edito se precisar.
+Só então eu envio, publico ou descarto.
+O Bot não publica sozinho.</pre>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 id="checkpoints-titulo">Checkpoints do hands-on, 50 min</h3>
+          <p>16h30–17h20. Faixas de 10, 12, 14 e 14 minutos. Na sala: terminou o checkpoint, ajude quem está ao lado. No YouTube: 1 = concluído, 2 = travado. O checklist fica salvo neste navegador.</p>
+        </div>
+
+        <ol class="checkpoints">
+          <li class="checkpoint" data-cp="1" id="cp1">
+            <p class="step-kicker">16h30–16h40 · 0–10 min <span class="now-flag">Agora</span></p>
+            <h3>Checkpoint 1 · Criar os 2 Bots e o brief</h3>
+            <p>Papel único: o Pesquisador só coleta fatos. O Redator só escreve rascunho. Os dois recebem um brief de 4 partes. Termômetro: mão levantada na sala, ou 1 no chat.</p>
+            <div class="for-geral">
+              <h4>Checklist · Trilha Geral</h4>
+              <p class="check-progress" data-progress="geral:1">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="geral:1:0"> Escolhi uma tarefa real da semana, sem dado confidencial.</label></li>
+                <li><label><input type="checkbox" data-save="geral:1:1"> Escrevi o brief de 4 partes.</label></li>
+                <li><label><input type="checkbox" data-save="geral:1:2"> Criei o Bot Pesquisador, que só junta fatos.</label></li>
+                <li><label><input type="checkbox" data-save="geral:1:3"> Criei o Bot Redator, que só escreve rascunho.</label></li>
+              </ul>
+              <p>
+                <button type="button" class="btn btn-ghost" data-copy="g-p2">Copiar brief do Pesquisador</button>
+                <button type="button" class="btn btn-ghost" data-copy="g-p4">Copiar brief do Redator</button>
+              </p>
+            </div>
+            <div class="for-tecnica">
+              <h4>Checklist · Trilha Técnica</h4>
+              <p class="check-progress" data-progress="tecnica:1">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="tecnica:1:0"> Escolhi uma issue, um PR ou um e-mail técnico de teste, sem dado confidencial.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:1:1"> Escrevi o brief de 4 partes.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:1:2"> Criei o Bot Pesquisador, que só junta contexto e fatos.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:1:3"> Criei o Bot Redator, que só escreve o rascunho de update.</label></li>
+              </ul>
+              <p>
+                <button type="button" class="btn btn-ghost" data-copy="t-p2">Copiar brief do Pesquisador</button>
+                <button type="button" class="btn btn-ghost" data-copy="t-p4">Copiar brief do Redator</button>
+              </p>
+            </div>
+            <details class="eli5">
+              <summary>Explicando como para uma criança de 5 anos</summary>
+              <p>Você contrata dois ajudantes com empregos diferentes. Um só junta figurinhas. O outro só cola no álbum. E você escreve um bilhete com as quatro partes do pedido, para nenhum dos dois precisar adivinhar.</p>
+            </details>
+          </li>
+          <li class="checkpoint" data-cp="2" id="cp2">
+            <p class="step-kicker">16h40–16h52 · 10–22 min <span class="now-flag">Agora</span></p>
+            <h3>Checkpoint 2 · Primeiro handoff</h3>
+            <p>O Pesquisador reúne fatos de um exemplo real ou de teste e envia as notas ao chat do Redator. A checagem é ver as notas chegando lá.</p>
+            <div class="for-geral">
+              <h4>Checklist · Trilha Geral</h4>
+              <p class="check-progress" data-progress="geral:2">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="geral:2:0"> O Pesquisador leu um e-mail, um texto ou uma página de exemplo.</label></li>
+                <li><label><input type="checkbox" data-save="geral:2:1"> As notas citam a fonte.</label></li>
+                <li><label><input type="checkbox" data-save="geral:2:2"> Pedi que as notas fossem para o chat do Redator.</label></li>
+                <li><label><input type="checkbox" data-save="geral:2:3"> Eu vi as notas no chat do Redator.</label></li>
+              </ul>
+              <p><button type="button" class="btn btn-ghost" data-copy="g-p3">Copiar o pedido de handoff</button></p>
+            </div>
+            <div class="for-tecnica">
+              <h4>Checklist · Trilha Técnica</h4>
+              <p class="check-progress" data-progress="tecnica:2">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="tecnica:2:0"> O Pesquisador leu a issue, o PR ou o texto de teste.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:2:1"> As notas trazem link ou fonte.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:2:2"> Pedi que as notas fossem para o chat do Redator.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:2:3"> Eu vi as notas no chat do Redator.</label></li>
+              </ul>
+              <p><button type="button" class="btn btn-ghost" data-copy="t-p3">Copiar o pedido de handoff</button></p>
+            </div>
+            <details class="eli5">
+              <summary>Explicando como para uma criança de 5 anos</summary>
+              <p>O ajudante que junta as figurinhas entrega o saquinho na mesa do outro. Você olha a mesa do segundo e confere se o saquinho chegou. Se chegou, este pedaço está feito.</p>
+            </details>
+          </li>
+          <li class="checkpoint" data-cp="3" id="cp3">
+            <p class="step-kicker">16h52–17h06 · 22–36 min <span class="now-flag">Agora</span></p>
+            <h3>Checkpoint 3 · Salvar a skill</h3>
+            <p>Ajuste o primeiro rascunho do Redator até o formato ficar bom. Salve os passos como skill. A checagem é um rascunho novo usando essa skill.</p>
+            <div class="for-geral">
+              <h4>Checklist · Trilha Geral</h4>
+              <p class="check-progress" data-progress="geral:3">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="geral:3:0"> O Redator devolveu um rascunho.</label></li>
+                <li><label><input type="checkbox" data-save="geral:3:1"> Ajustei o rascunho até o formato ficar bom.</label></li>
+                <li><label><input type="checkbox" data-save="geral:3:2"> Salvei os passos como skill.</label></li>
+                <li><label><input type="checkbox" data-save="geral:3:3"> Um rascunho novo usou a skill.</label></li>
+              </ul>
+              <p><button type="button" class="btn btn-ghost" data-copy="g-p5">Copiar o pedido da skill</button></p>
+            </div>
+            <div class="for-tecnica">
+              <h4>Checklist · Trilha Técnica</h4>
+              <p class="check-progress" data-progress="tecnica:3">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="tecnica:3:0"> O Redator devolveu um rascunho de update.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:3:1"> Ajustei o formato.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:3:2"> Salvei a skill.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:3:3"> Um rascunho novo usou a skill.</label></li>
+              </ul>
+              <p><button type="button" class="btn btn-ghost" data-copy="t-p5">Copiar o pedido da skill</button></p>
+            </div>
+            <details class="eli5">
+              <summary>Explicando como para uma criança de 5 anos</summary>
+              <p>O texto ficou bom. Agora você dá um nome para a receita e guarda. Na próxima, pede a receita pelo nome. O texto novo sai parecido, e você ainda lê antes de mostrar para alguém.</p>
+            </details>
+          </li>
+          <li class="checkpoint" data-cp="4" id="cp4">
+            <p class="step-kicker">17h06–17h20 · 36–50 min <span class="now-flag">Agora</span></p>
+            <h3>Checkpoint 4 · Gatilho e teste final</h3>
+            <p>Crie uma rotina por horário, por e-mail novo no Gmail ou por issue no GitHub. Ela aciona o Pesquisador. Teste uma execução com exemplo seguro. Se o relógio apertar, este passo vira bônus do <a href="#desafio">desafio da semana</a>. O nível mínimo já está nos checkpoints 1 a 3.</p>
+            <div class="for-geral">
+              <h4>Checklist · Trilha Geral</h4>
+              <p class="check-progress" data-progress="geral:4">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="geral:4:0"> Criei uma rotina por horário ou por e-mail novo no Gmail, ou deixei este passo para a semana.</label></li>
+                <li><label><input type="checkbox" data-save="geral:4:1"> Testei com um exemplo seguro.</label></li>
+                <li><label><input type="checkbox" data-save="geral:4:2"> O rascunho chegou para eu revisar.</label></li>
+                <li><label><input type="checkbox" data-save="geral:4:3"> Nada foi enviado sem a minha revisão.</label></li>
+              </ul>
+              <p>
+                <button type="button" class="btn btn-ghost" data-copy="g-p1">Copiar o pedido da rotina</button>
+                <button type="button" class="btn btn-ghost" data-copy="g-p6">Copiar o lembrete de revisão</button>
+              </p>
+            </div>
+            <div class="for-tecnica">
+              <h4>Checklist · Trilha Técnica</h4>
+              <p class="check-progress" data-progress="tecnica:4">Itens deste checkpoint</p>
+              <ul class="checks">
+                <li><label><input type="checkbox" data-save="tecnica:4:0"> Criei uma rotina por issue no GitHub, por e-mail no Gmail ou por horário, ou deixei para a semana.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:4:1"> Testei com um exemplo seguro.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:4:2"> O rascunho chegou para eu revisar.</label></li>
+                <li><label><input type="checkbox" data-save="tecnica:4:3"> Nada foi publicado ou enviado sem a minha revisão.</label></li>
+              </ul>
+              <p>
+                <button type="button" class="btn btn-ghost" data-copy="t-p1">Copiar o pedido da rotina</button>
+                <button type="button" class="btn btn-ghost" data-copy="t-p6">Copiar o lembrete de revisão</button>
+              </p>
+            </div>
+            <details class="eli5">
+              <summary>Explicando como para uma criança de 5 anos</summary>
+              <p>Você põe uma campainha: quando chega um bilhete novo, ou quando o relógio marca a hora, o primeiro ajudante começa sozinho. O texto aparece na sua mesa. A campainha não manda o texto para a rua. Quem manda, ou quem guarda, é você. Se der o horário, a campainha pode ficar para casa, como tarefa da semana. Os dois ajudantes e o saquinho de notas já são uma vitória.</p>
+            </details>
+          </li>
+        </ol>
+        <p class="for-geral"><button type="button" class="btn btn-ghost" data-reset-track="geral">Limpar checklist da Trilha Geral</button></p>
+        <p class="for-tecnica"><button type="button" class="btn btn-ghost" data-reset-track="tecnica">Limpar checklist da Trilha Técnica</button></p>
+      </div>
+    </section>
+
+    <section class="section" id="desafio" aria-labelledby="desafio-titulo">
+      <div class="wrap stack">
+        <div>
+          <p class="kicker">17h20–17h45 · teste um destes nesta semana</p>
+          <h2 id="desafio-titulo">Showcase e desafio da semana</h2>
+          <p class="lead">Na sala, duas pessoas mostram o rascunho. Um resultado do YouTube entra na conversa. Escolha um degrau para levar para casa. Se o passo da rotina ficou para depois, ele mora no degrau avançado.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <p class="kicker">1</p>
+            <h3>Pequena vitória</h3>
+            <p>Pegue uma tarefa semanal e escreva as 4 partes.</p>
+            <p>Pronto quando o pedido diz quando parar e perguntar.</p>
+          </article>
+          <article class="card">
+            <p class="kicker">2</p>
+            <h3>Intermediário</h3>
+            <p>Acerte um job e peça ao Bot para salvar os passos como skill.</p>
+            <p>Pronto quando a skill funciona em algo novo.</p>
+          </article>
+          <article class="card">
+            <p class="kicker">3</p>
+            <h3>Avançado</h3>
+            <p>Peça a um Pesquisador que mande notas a um Redator.</p>
+            <p>Pronto quando o Redator mostra um rascunho.</p>
+          </article>
+        </div>
+        <div class="prompt">
+          <div class="prompt-bar">
+            <p class="meta">Esqueleto da pequena vitória</p>
+            <button type="button" class="btn btn-ghost" data-copy="desafio-esqueleto">Copiar</button>
+          </div>
+          <pre id="desafio-esqueleto">Entrega:
+Leitura:
+Checagem:
+Parar e perguntar:</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fechamento" aria-labelledby="fecho-titulo">
+      <div class="wrap">
+        <p class="kicker">17h45–18h00 · janela do YouTube #3</p>
+        <h2 id="fecho-titulo">Obrigado</h2>
+        <p class="lead">Comunidade SpaceXSI · Grok Bot Workshop São Paulo. Condução: Emerson Delatorre, Build Ambassador.</p>
+        <p>O Q&amp;A alterna: uma pergunta da sala, uma pergunta do YouTube. O link de feedback sai no fechamento, no chat e na descrição da transmissão. A foto oficial é na sala.</p>
+        <p>
+          <a class="btn btn-primary js-youtube" href="#atualizar">Transmissão no YouTube</a>
+          <a class="btn btn-ghost" href="https://luma.com/7a3wkm3q" target="_blank" rel="noopener noreferrer">Luma do evento<span class="visually-hidden"> (abre em nova aba)</span></a>
+        </p>
+        <p class="meta">Transmissão: <a class="js-youtube" data-youtube-label="placeholder" href="#atualizar">[INSERIR LINK DO YOUTUBE]</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo-plate" href="#conteudo">
+          <img src="assets/logo.svg" alt="Fazedor de Código" width="184" height="36">
+        </a>
+        <p>Uma oficina de tecnologia, não uma distopia. Voz direta, em português do Brasil.</p>
+      </div>
+      <div>
+        <p class="meta">Grok Bot Workshop São Paulo · 04/12/2026 · 14h–18h BRT</p>
+        <p><a href="https://github.com/fazedordecodigo/workshop-grok-bot-sp">Repositório do guia</a></p>
+        <p><a href="https://luma.com/7a3wkm3q" target="_blank" rel="noopener noreferrer">luma.com/7a3wkm3q<span class="visually-hidden"> (abre em nova aba)</span></a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="terminal" aria-labelledby="terminal-title">
+    <div class="matrix-strip" aria-hidden="true">
+      <canvas id="matrix-canvas" width="640" height="56"></canvas>
+    </div>
+    <div class="terminal-head">
+      <h2 id="terminal-title">Terminal da oficina</h2>
+      <button type="button" class="btn btn-ghost" id="terminal-close">Fechar</button>
+    </div>
+    <div id="terminal-log" class="terminal-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <form id="terminal-form" class="terminal-form" autocomplete="off">
+      <label class="visually-hidden" for="terminal-input">Comando</label>
+      <span class="mono" aria-hidden="true">&gt;</span>
+      <input id="terminal-input" name="comando" spellcheck="false" autocapitalize="off" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
