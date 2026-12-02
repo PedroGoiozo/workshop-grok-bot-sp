@@ -9,6 +9,8 @@
   var nodes = [];
   var token = 0;
   var timer = 0;
+  var userMoved = false;
+  var aligned = false;
 
   if (!mermaid || !mermaid.render) return;
 
@@ -122,12 +124,46 @@
         });
       });
     });
+    chain.then(function () {
+      if (generation !== token) return;
+      realignHash();
+      root.setAttribute("data-diagrams-ready", "1");
+    });
+  }
+
+  function noteUserMove(event) {
+    var node = event && event.target;
+    if (node && node.closest && node.closest("input, textarea, select, [contenteditable='true']")) return;
+    userMoved = true;
+  }
+
+  function realignHash() {
+    if (aligned || userMoved) return;
+    aligned = true;
+    var hash = location.hash;
+    if (!hash || hash.length < 2) return;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (err) { return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    target.scrollIntoView();
+    root.style.scrollBehavior = previous;
   }
 
   function schedule() {
     clearTimeout(timer);
     timer = setTimeout(draw, 30);
   }
+
+  window.addEventListener("wheel", noteUserMove, { passive: true });
+  window.addEventListener("touchmove", noteUserMove, { passive: true });
+  window.addEventListener("keydown", function (event) {
+    var key = event.key;
+    if (key !== "ArrowDown" && key !== "ArrowUp" && key !== "PageDown" && key !== "PageUp" && key !== "Home" && key !== "End" && key !== " ") return;
+    noteUserMove(event);
+  });
 
   schedule();
 
