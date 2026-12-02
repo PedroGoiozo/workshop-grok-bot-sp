@@ -58,6 +58,12 @@ Sem JavaScript, a página continua legível e mostra os textos que estão no `in
 
 A grafia da comunidade neste repositório é **SpaceXSI**.
 
+## Diagramas
+
+Os fluxos (partes do Bot, jornada, brief, rotina, passagem entre Bots e hands-on) usam Mermaid, no arquivo local `js/vendor/mermaid.min.js`. As cores seguem o tema claro, o tema escuro e a frequência matrix.
+
+Sem JavaScript, ou se o desenho falhar, o código-fonte do diagrama continua na página, com uma legenda em português.
+
 ## Arquivos
 
 | Caminho | Função |
@@ -67,6 +73,8 @@ A grafia da comunidade neste repositório é **SpaceXSI**.
 | `css/styles.css` | Layout do guia |
 | `js/config.js` | YouTube, Wi-Fi e créditos |
 | `js/main.js` | Tema, trilhas, cópia, checklist, timer, terminal |
+| `js/diagrams.js` | Desenha os fluxos com Mermaid e acompanha o tema |
+| `js/vendor/mermaid.min.js` | Mermaid 11.17.2 (MIT), empacotado para o Pages |
 | `assets/` | Logo, favicon, capivaras e QR Code do guia |
 | `.nojekyll` | Publicação no Pages sem Jekyll |
 
