@@ -48,9 +48,7 @@
       themeColor.setAttribute("content", theme === "light" ? "#f3f5ed" : "#0a0c0b");
     }
     if (themeBtn) {
-      var light = theme === "light";
-      themeBtn.textContent = light ? "Usar tema escuro" : "Usar tema claro";
-      themeBtn.setAttribute("aria-pressed", light ? "true" : "false");
+      themeBtn.textContent = theme === "light" ? "Usar tema escuro" : "Usar tema claro";
     }
   }
 
@@ -62,7 +60,6 @@
     } catch (err) { /* armazenamento indisponível */ }
     if (motionBtn) {
       motionBtn.textContent = paused ? "Retomar animações" : "Pausar animações";
-      motionBtn.setAttribute("aria-pressed", paused ? "true" : "false");
     }
     syncMatrixRain();
   }
@@ -80,14 +77,58 @@
   syncTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
   syncMotion(motionPaused());
 
+  var lastScrollGap = 0;
+  var lastScrollWidth = window.innerWidth;
+  var scrollGapLock = false;
+
   function syncScrollOffset() {
+    if (scrollGapLock) return;
     var header = document.querySelector(".site-header");
     if (!header) return;
     var gap = Math.ceil(header.getBoundingClientRect().height + 16);
+    var width = window.innerWidth;
     root.style.setProperty("--scroll-offset", gap + "px");
+    /* O cabeçalho cresce (chip da matrix, quebra de linha) sem mudar a
+       largura da janela. Empurra a leitura para baixo do cabeçalho. */
+    if (lastScrollGap && width === lastScrollWidth && gap !== lastScrollGap && window.scrollY > 0) {
+      scrollGapLock = true;
+      var previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollBy(0, lastScrollGap - gap);
+      root.style.scrollBehavior = previous;
+      scrollGapLock = false;
+    }
+    lastScrollGap = gap;
+    lastScrollWidth = width;
   }
   syncScrollOffset();
   window.addEventListener("resize", syncScrollOffset);
+  /* O foco num controle do cabeçalho grudado faz o Chrome rolar a página
+     mesmo com o botão já visível. Guarda a rolagem e devolve. */
+  var stickyHeader = document.querySelector(".site-header");
+  if (stickyHeader) {
+    var scrollBeforeHeaderFocus = null;
+    stickyHeader.addEventListener("pointerdown", function () {
+      scrollBeforeHeaderFocus = window.scrollY;
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Tab") scrollBeforeHeaderFocus = window.scrollY;
+    });
+    stickyHeader.addEventListener("focusin", function () {
+      if (scrollBeforeHeaderFocus == null) return;
+      var y = scrollBeforeHeaderFocus;
+      scrollBeforeHeaderFocus = null;
+      if (window.scrollY === y) return;
+      var previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, y);
+      root.style.scrollBehavior = previous;
+    });
+  }
+  if (window.ResizeObserver) {
+    var header = document.querySelector(".site-header");
+    if (header) new ResizeObserver(syncScrollOffset).observe(header);
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncScrollOffset);
 
   /* —— placeholders (js/config.js) —— */
@@ -450,13 +491,13 @@
     resetTimer();
   }
 
-  /* —— capivara —— */
-  var capClicks = 0;
+  /* —— capivara: três cliques na mesma figura —— */
   document.querySelectorAll(".capivara-hit").forEach(function (btn) {
+    var clicks = 0;
     btn.addEventListener("click", function () {
-      capClicks += 1;
-      if (capClicks < 3) return;
-      capClicks = 0;
+      clicks += 1;
+      if (clicks < 3) return;
+      clicks = 0;
       var block = btn.closest(".mascot-block");
       var note = block && block.querySelector(".secret");
       if (!note) return;
@@ -554,7 +595,7 @@
   if (dialog) {
     dialog.addEventListener("close", function () {
       syncMatrixRain();
-      if (opener && opener.focus) opener.focus();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
     });
   }
   if (openBtn) openBtn.addEventListener("click", openTerminal);
@@ -678,27 +719,37 @@
   var rainId = 0;
   var columns = [];
 
-  function matrixAllowed() {
-    return root.getAttribute("data-matrix") === "true" &&
-      !prefersReducedMotion() &&
-      !motionPaused() &&
-      dialog &&
-      dialog.open;
+  function matrixOn() {
+    return root.getAttribute("data-matrix") === "true";
   }
+
+  function matrixMotionOk() {
+    return !prefersReducedMotion() && !motionPaused();
+  }
+
+  var rainStart = 0;
 
   function syncMatrixRain() {
     if (!canvas) return;
-    if (!matrixAllowed()) {
-      if (rainId) cancelAnimationFrame(rainId);
-      rainId = 0;
-      return;
-    }
-    if (!rainId) rainId = requestAnimationFrame(drawRain);
+    if (rainId) cancelAnimationFrame(rainId);
+    rainId = 0;
+    if (rainStart) cancelAnimationFrame(rainStart);
+    rainStart = 0;
+    if (!matrixOn() || !dialog || !dialog.open) return;
+    rainStart = requestAnimationFrame(function () {
+      rainStart = 0;
+      if (!matrixOn() || !dialog || !dialog.open) return;
+      if (!matrixMotionOk()) {
+        paintRain(false);
+        return;
+      }
+      if (!rainId) rainId = requestAnimationFrame(drawRain);
+    });
   }
 
-  function drawRain() {
-    rainId = 0;
-    if (!matrixAllowed()) return;
+  /* A faixa do terminal é sempre escura. No tema claro o --accent fica
+     escuro para o texto da página, então a chuva usa o neon. */
+  function paintRain(advance) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     var width = canvas.clientWidth || 640;
@@ -713,15 +764,21 @@
     }
     ctx.fillStyle = "rgba(10, 12, 11, 0.28)";
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = getComputedStyle(root).getPropertyValue("--accent").trim() || "#56e5ce";
+    ctx.fillStyle = getComputedStyle(root).getPropertyValue("--neon").trim() || "#56e5ce";
     ctx.font = "12px ui-monospace, monospace";
     columns.forEach(function (y, index) {
       var glyph = index % 9 === 0 ? "{" : index % 4 === 0 ? "}" : String(index % 10);
-      ctx.globalAlpha = 0.45;
+      ctx.globalAlpha = 0.85;
       ctx.fillText(glyph, index * size, y);
-      columns[index] = y > height + 8 ? -8 : y + 0.55;
+      if (advance) columns[index] = y > height + 8 ? -8 : y + 0.55;
     });
     ctx.globalAlpha = 1;
+  }
+
+  function drawRain() {
+    rainId = 0;
+    if (!matrixOn() || !dialog || !dialog.open || !matrixMotionOk()) return;
+    paintRain(true);
     rainId = requestAnimationFrame(drawRain);
   }
 
