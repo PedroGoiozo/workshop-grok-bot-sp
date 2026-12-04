@@ -668,6 +668,7 @@ fieldset.vote {
   border: 0;
   background: transparent;
   overflow: visible;
+  overflow-anchor: none;
 }
 
 .card > :last-child,
@@ -1301,9 +1302,6 @@ html[data-matrix="true"] .matrix-strip {
     scroll-behavior: auto !important;
   }
 
-  .matrix-strip {
-    display: none !important;
-  }
 }
 
 html[data-motion="paused"] {
@@ -1315,10 +1313,6 @@ html[data-motion="paused"] *::before,
 html[data-motion="paused"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
-}
-
-html[data-motion="paused"] .matrix-strip {
-  display: none !important;
 }
 
 @media print {

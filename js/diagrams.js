@@ -102,6 +102,12 @@
   function draw() {
     var generation = ++token;
     var classDef = paint();
+    var marker = null;
+    var markerTop = 0;
+    if (aligned) {
+      marker = viewportMarker();
+      if (marker) markerTop = marker.getBoundingClientRect().top;
+    }
     var chain = Promise.resolve();
     nodes.forEach(function (item) {
       chain = chain.then(function () {
@@ -126,6 +132,7 @@
     });
     chain.then(function () {
       if (generation !== token) return;
+      pinViewport(marker, markerTop);
       realignHash();
       root.setAttribute("data-diagrams-ready", "1");
     });
@@ -149,6 +156,37 @@
     var previous = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
     target.scrollIntoView();
+    root.style.scrollBehavior = previous;
+  }
+
+  /* Trocar o SVG muda a altura. Sem isto, o navegador solta a rolagem
+     e a leitura pula no meio da página. */
+  function viewportMarker() {
+    var header = document.querySelector(".site-header");
+    var bottom = header ? header.getBoundingClientRect().bottom : 0;
+    var y = Math.min(window.innerHeight - 8, Math.ceil(bottom + 24));
+    var stack = document.elementsFromPoint ? document.elementsFromPoint(Math.min(80, window.innerWidth / 2), y) : [];
+    var i;
+    for (i = 0; i < stack.length; i += 1) {
+      var el = stack[i];
+      if (!el || el === document.body || el === root) continue;
+      if (el.closest && el.closest("dialog, .diagram-canvas, .diagram-src")) continue;
+      var node = el;
+      while (node && node !== document.body) {
+        if (node.id) return node;
+        node = node.parentElement;
+      }
+    }
+    return document.getElementById("conteudo");
+  }
+
+  function pinViewport(marker, top) {
+    if (!marker || !marker.isConnected) return;
+    var delta = marker.getBoundingClientRect().top - top;
+    if (Math.abs(delta) < 2) return;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollBy(0, delta);
     root.style.scrollBehavior = previous;
   }
 
